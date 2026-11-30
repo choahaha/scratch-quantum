@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 import Modal from '../../containers/modal.jsx';
+import AnimatedHistogram from './animated-histogram.jsx';
 import styles from './visualization-modal.css';
 
 const TITLES = {
@@ -13,7 +14,7 @@ const ALT_TEXT = {
     histogram: 'Quantum Measurement Histogram'
 };
 
-const VisualizationModalComponent = ({imageData, type, onRequestClose}) => (
+const VisualizationModalComponent = ({histogram, imageData, type, onRequestClose}) => (
     <Modal
         className={styles.modalContent}
         overlayClassName={styles.modalOverlay}
@@ -22,7 +23,12 @@ const VisualizationModalComponent = ({imageData, type, onRequestClose}) => (
         id="visualizationModal"
     >
         <div className={styles.body}>
-            {imageData ? (
+            {histogram ? (
+                <AnimatedHistogram
+                    counts={histogram.counts}
+                    sequence={histogram.sequence}
+                />
+            ) : imageData ? (
                 <img
                     className={styles.histogramImage}
                     src={imageData}
@@ -36,6 +42,10 @@ const VisualizationModalComponent = ({imageData, type, onRequestClose}) => (
 );
 
 VisualizationModalComponent.propTypes = {
+    histogram: PropTypes.shape({
+        counts: PropTypes.objectOf(PropTypes.number),
+        sequence: PropTypes.arrayOf(PropTypes.string)
+    }),
     imageData: PropTypes.string,
     type: PropTypes.oneOf(['circuit', 'histogram']),
     onRequestClose: PropTypes.func.isRequired

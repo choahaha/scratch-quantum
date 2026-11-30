@@ -42,6 +42,7 @@ const vmListenerHOC = function (WrappedComponent) {
                 'handleProjectChanged',
                 'handleTargetsUpdate',
                 'handleVisualizationShow',
+                'handleVisualizationSave',
                 'handleGreenFlagStart',
                 'handleRunStopAutoSave',
                 'handleSayBubble',
@@ -73,6 +74,7 @@ const vmListenerHOC = function (WrappedComponent) {
             this.props.vm.on('PERIPHERAL_CONNECTION_LOST_ERROR', this.props.onShowExtensionAlert);
             this.props.vm.on('MIC_LISTENING', this.props.onMicListeningUpdate);
             this.props.vm.runtime.on('VISUALIZATION_SHOW', this.handleVisualizationShow);
+            this.props.vm.runtime.on('VISUALIZATION_SAVE', this.handleVisualizationSave);
             // Capture the screenshot while a speech bubble is on screen, so a
             // "say ... for N seconds" result is included in the dashboard image.
             this.props.vm.runtime.on('SAY', this.handleSayBubble);
@@ -99,6 +101,7 @@ const vmListenerHOC = function (WrappedComponent) {
         componentWillUnmount () {
             this.props.vm.removeListener('PERIPHERAL_CONNECTION_LOST_ERROR', this.props.onShowExtensionAlert);
             this.props.vm.runtime.removeListener('VISUALIZATION_SHOW', this.handleVisualizationShow);
+            this.props.vm.runtime.removeListener('VISUALIZATION_SAVE', this.handleVisualizationSave);
             this.props.vm.runtime.removeListener('SAY', this.handleSayBubble);
             if (this.props.attachKeyboardEvents) {
                 document.removeEventListener('keydown', this.handleKeyDown);
@@ -117,9 +120,12 @@ const vmListenerHOC = function (WrappedComponent) {
         }
         handleVisualizationShow (data) {
             // Store data in global state and open modal
-            setVisualizationData(data.imageData, data.type, data.onClose);
+            setVisualizationData(data.imageData, data.type, data.onClose, data.histogram);
             this.props.onOpenVisualizationModal();
-
+            // A histogram drawn in the browser has no image yet; it is saved by VISUALIZATION_SAVE
+            if (data.imageData) this.handleVisualizationSave(data);
+        }
+        handleVisualizationSave (data) {
             // Auto-save visualization to Supabase for admin dashboard
             if (this.props.authUserId && data.type) {
                 saveVisualizationToSupabase(

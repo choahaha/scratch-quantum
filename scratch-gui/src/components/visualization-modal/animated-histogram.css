@@ -1,0 +1,83 @@
+.histogram {
+    width: 520px;
+    max-width: 100%;
+    padding: 16px 16px 12px;
+    border-radius: 8px;
+    background: #f8faff;
+    color: #555;
+    font-size: 0.875rem;
+}
+
+.chart {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 16px;
+    height: 260px;
+    border-bottom: 1px solid #ccc;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 80px;
+    height: 100%;
+}
+
+.count {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+}
+
+.track {
+    display: flex;
+    align-items: flex-end;
+    flex: 1;
+    width: 100%;
+}
+
+.bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    transition: height 120ms ease-out;
+}
+
+/* Flash the bar that just received a shot */
+.latest {
+    filter: brightness(1.2);
+    box-shadow: 0 0 0 3px rgba(255, 191, 0, 0.6);
+}
+
+.label {
+    position: relative;
+    top: 22px;
+    height: 0;
+    white-space: nowrap;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+}
+
+.progress {
+    font-variant-numeric: tabular-nums;
+}
+
+.button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 16px;
+    background: #4C97FF;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #3373CC;
+}

@@ -28,9 +28,10 @@ class VisualizationModal extends React.Component {
     }
 
     render () {
-        const {imageData, type} = getVisualizationData();
+        const {histogram, imageData, type} = getVisualizationData();
         return (
             <VisualizationModalComponent
+                histogram={histogram}
                 imageData={imageData}
                 type={type}
                 onRequestClose={this.handleRequestClose}
