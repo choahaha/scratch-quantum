@@ -13,7 +13,7 @@ const SLOW_SHOTS = 10;
 const SLOW_INTERVAL_MS = 300;
 const FAST_DURATION_MS = 2500;
 
-// Guide lines at a quarter, half, three quarters and all of the shots
+// Guide lines at a quarter, half, three quarters and all of the shots (only the top one is labeled)
 const GRID_LINES = [0.25, 0.5, 0.75, 1];
 
 const LABELS = {
@@ -119,7 +119,7 @@ class AnimatedHistogram extends React.Component {
                             key={fraction}
                             style={{bottom: `${fraction * 100}%`}}
                         >
-                            <span className={styles.gridLabel}>{Math.round(fraction * max)}</span>
+                            {fraction === 1 && <span className={styles.gridLabel}>{max}</span>}
                         </div>
                     ))}
                     {states.map((state, i) => {
