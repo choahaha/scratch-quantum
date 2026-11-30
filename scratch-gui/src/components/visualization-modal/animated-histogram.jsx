@@ -13,6 +13,9 @@ const SLOW_SHOTS = 10;
 const SLOW_INTERVAL_MS = 300;
 const FAST_DURATION_MS = 2500;
 
+// Guide lines at a quarter, half, three quarters and all of the shots
+const GRID_LINES = [0.25, 0.5, 0.75, 1];
+
 const LABELS = {
     en: {
         shot: (shown, total) => `shot ${shown} of ${total}`,
@@ -101,13 +104,24 @@ class AnimatedHistogram extends React.Component {
         const {counts, shown, lastState} = this.state;
         const labels = LABELS[intl.locale && intl.locale.startsWith('ko') ? 'ko' : 'en'];
         const states = Object.keys(this.props.counts).sort();
-        // Scale to the tallest bar so far, so the proportions stay readable from the first shot
-        const max = Math.max(1, ...states.map(state => counts[state] || 0));
+        // The chart is a cup that holds every shot of the run: bars fill toward the full height,
+        // so the final height of each bar is its share of the shots.
+        const total = sequence.length || states.reduce((sum, state) => sum + this.props.counts[state], 0);
+        const max = Math.max(1, total);
         const animating = sequence.length > 0 && shown < sequence.length;
 
         return (
             <div className={styles.histogram}>
                 <div className={styles.chart}>
+                    {GRID_LINES.map(fraction => (
+                        <div
+                            className={styles.gridLine}
+                            key={fraction}
+                            style={{bottom: `${fraction * 100}%`}}
+                        >
+                            <span className={styles.gridLabel}>{Math.round(fraction * max)}</span>
+                        </div>
+                    ))}
                     {states.map((state, i) => {
                         const count = counts[state] || 0;
                         return (
@@ -115,16 +129,19 @@ class AnimatedHistogram extends React.Component {
                                 className={styles.column}
                                 key={state}
                             >
-                                <div className={styles.count}>{count}</div>
                                 <div className={styles.track}>
                                     <div
                                         className={animating && state === lastState ?
                                             `${styles.bar} ${styles.latest}` : styles.bar}
                                         style={{
                                             height: `${(count / max) * 100}%`,
+                                            // Keep a single shot visible even out of 1024
+                                            minHeight: count > 0 ? '2px' : 0,
                                             backgroundColor: COLORS[i % COLORS.length]
                                         }}
-                                    />
+                                    >
+                                        <div className={styles.count}>{count}</div>
+                                    </div>
                                 </div>
                                 <div className={styles.label}>{`state ${state}`}</div>
                             </div>

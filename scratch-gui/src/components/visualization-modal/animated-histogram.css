@@ -9,12 +9,33 @@
 }
 
 .chart {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: flex-end;
     gap: 16px;
     height: 260px;
+    margin: 20px 0 0 32px;
     border-bottom: 1px solid #ccc;
+}
+
+.grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed #ddd;
+}
+
+/* Shot count of the guide line, in the left margin */
+.grid-label {
+    position: absolute;
+    right: 100%;
+    top: -0.5em;
+    padding-right: 6px;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: #999;
+    font-variant-numeric: tabular-nums;
 }
 
 .column {
@@ -25,10 +46,17 @@
     height: 100%;
 }
 
+/* Shot count, just above the top of its bar */
 .count {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    padding-bottom: 4px;
+    text-align: center;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
-    margin-bottom: 4px;
+    color: #555;
 }
 
 .track {
@@ -39,6 +67,7 @@
 }
 
 .bar {
+    position: relative;
     width: 100%;
     border-radius: 4px 4px 0 0;
     transition: height 120ms ease-out;
