@@ -15,7 +15,7 @@
     align-items: flex-end;
     gap: 8px;
     height: 200px;
-    margin: 20px 0 0 32px;
+    margin: 20px 0 0;
     border-bottom: 1px solid #ccc;
 }
 
@@ -24,18 +24,6 @@
     left: 0;
     right: 0;
     border-top: 1px dashed #ddd;
-}
-
-/* Shot count of the guide line, in the left margin */
-.grid-label {
-    position: absolute;
-    right: 100%;
-    top: -0.5em;
-    padding-right: 6px;
-    font-size: 0.75rem;
-    line-height: 1;
-    color: #999;
-    font-variant-numeric: tabular-nums;
 }
 
 .column {
