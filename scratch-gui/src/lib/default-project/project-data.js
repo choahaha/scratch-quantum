@@ -40,7 +40,8 @@ const projectData = translateFunction => {
                 lists: {},
                 broadcasts: {},
                 blocks: {},
-                currentCostume: 0,
+                // Start on Space, which suits the Zappy sprite; the blank backdrop stays first
+                currentCostume: 1,
                 costumes: [
                     {
                         assetId: 'cd21514d0531fdffb22204e0ec5ed84a',
@@ -49,6 +50,24 @@ const projectData = translateFunction => {
                         dataFormat: 'svg',
                         rotationCenterX: 240,
                         rotationCenterY: 180
+                    },
+                    {
+                        assetId: '84208d9a3718ec3c9fc5a32a792fa1d0',
+                        name: 'Space',
+                        bitmapResolution: 2,
+                        md5ext: '84208d9a3718ec3c9fc5a32a792fa1d0.png',
+                        dataFormat: 'png',
+                        rotationCenterX: 480,
+                        rotationCenterY: 360
+                    },
+                    {
+                        assetId: '67e0db3305b3c8bac3a363b1c428892e',
+                        name: 'Arctic',
+                        bitmapResolution: 2,
+                        md5ext: '67e0db3305b3c8bac3a363b1c428892e.png',
+                        dataFormat: 'png',
+                        rotationCenterX: 480,
+                        rotationCenterY: 360
                     }
                 ],
                 sounds: [

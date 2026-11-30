@@ -30,7 +30,10 @@ const LOCAL_ASSETS = [
     'ab1ac9bf37edfd867f7d0c9cc522064a.png',
     // Zappy 2 sprite, pink (ground, excited)
     '5ed9ca0f0530b62b5a19731669202fd9.png',
-    '5e37da14ecf78ca674dc9d12e7aefa38.png'
+    '5e37da14ecf78ca674dc9d12e7aefa38.png',
+    // Space and Arctic backdrops of the default project (copies of the Scratch library ones)
+    '84208d9a3718ec3c9fc5a32a792fa1d0.png',
+    '67e0db3305b3c8bac3a363b1c428892e.png'
 ];
 
 /**
