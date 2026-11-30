@@ -40,8 +40,7 @@ const projectData = translateFunction => {
                 lists: {},
                 broadcasts: {},
                 blocks: {},
-                // Start on Space, which suits the Zappy sprite; the blank backdrop stays first
-                currentCostume: 1,
+                currentCostume: 0,
                 costumes: [
                     {
                         assetId: 'cd21514d0531fdffb22204e0ec5ed84a',
