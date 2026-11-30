@@ -31,6 +31,37 @@
         "blocks": {}
     },
     {
+        "name": "Zappy 2",
+        "tags": [
+            "fantasy",
+            "quantum"
+        ],
+        "isStage": false,
+        "variables": {},
+        "costumes": [
+            {
+                "assetId": "5ed9ca0f0530b62b5a19731669202fd9",
+                "name": "ground",
+                "bitmapResolution": 2,
+                "md5ext": "5ed9ca0f0530b62b5a19731669202fd9.png",
+                "dataFormat": "png",
+                "rotationCenterX": 110,
+                "rotationCenterY": 120
+            },
+            {
+                "assetId": "5e37da14ecf78ca674dc9d12e7aefa38",
+                "name": "excited",
+                "bitmapResolution": 2,
+                "md5ext": "5e37da14ecf78ca674dc9d12e7aefa38.png",
+                "dataFormat": "png",
+                "rotationCenterX": 107,
+                "rotationCenterY": 120
+            }
+        ],
+        "sounds": [],
+        "blocks": {}
+    },
+    {
         "name": "Qubit1",
         "tags": [
             "fantasy",

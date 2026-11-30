@@ -27,7 +27,10 @@ const LOCAL_ASSETS = [
     '3d8897917685ad0b21ed25f634f55793.png',
     // Zappy sprite (ground, excited)
     '5868e4cdf2d96fd268aae4a733745a9a.png',
-    'ab1ac9bf37edfd867f7d0c9cc522064a.png'
+    'ab1ac9bf37edfd867f7d0c9cc522064a.png',
+    // Zappy 2 sprite, pink (ground, excited)
+    '5ed9ca0f0530b62b5a19731669202fd9.png',
+    '5e37da14ecf78ca674dc9d12e7aefa38.png'
 ];
 
 /**
