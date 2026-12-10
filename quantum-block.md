@@ -179,8 +179,10 @@ qc.z(0)  # 큐비트 0에 Z 게이트 적용
 
 **Scratch 블록:**
 ```
-CNOT gate control [CONTROL] target [TARGET]
+CNOT: ● qubit [CONTROL] ⊕ qubit [TARGET]      # 한국어: CNOT: ● 큐비트 [CONTROL] ⊕ 큐비트 [TARGET]
 ```
+
+● 는 제어(control) 큐비트, ⊕ 는 타겟(target) 큐비트를 뜻합니다. 회로도에서 CNOT을 그리는 기호와 같습니다.
 
 **기능:**
 - 2큐비트 게이트로, 제어 큐비트가 |1⟩일 때만 타겟 큐비트를 플립합니다.
@@ -344,7 +346,7 @@ qubit_1 = bit_string[-2]      # "0"
 ### Scratch 블록 순서:
 1. `create quantum circuit qubits 2 classical bits 2`
 2. `H gate qubit 0`
-3. `CNOT gate control 0 target 1`
+3. `CNOT: ● qubit 0 ⊕ qubit 1`
 4. `measure all qubits`
 5. `run quantum circuit shots 1024`
 6. `quantum measurement result` (결과 확인)
