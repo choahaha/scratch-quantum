@@ -32,7 +32,10 @@ const LOCAL_ASSETS = [
     '5ed9ca0f0530b62b5a19731669202fd9.png',
     '5e37da14ecf78ca674dc9d12e7aefa38.png',
     // Arctic backdrop of the default project (a copy of the Scratch library one)
-    '67e0db3305b3c8bac3a363b1c428892e.png'
+    '67e0db3305b3c8bac3a363b1c428892e.png',
+    // Birthday 1 (quiet living room) and Birthday 2 (party) backdrops
+    '6bfcb4576ed480f3ae37b540bf19cbad.png',
+    '264960f080dc659bca508113bad7584e.png'
 ];
 
 /**

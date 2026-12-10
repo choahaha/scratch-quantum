@@ -1,5 +1,31 @@
 [
     {
+        "name": "Birthday 1",
+        "tags": [
+            "indoors",
+            "quantum"
+        ],
+        "assetId": "6bfcb4576ed480f3ae37b540bf19cbad",
+        "bitmapResolution": 2,
+        "dataFormat": "png",
+        "md5ext": "6bfcb4576ed480f3ae37b540bf19cbad.png",
+        "rotationCenterX": 480,
+        "rotationCenterY": 360
+    },
+    {
+        "name": "Birthday 2",
+        "tags": [
+            "indoors",
+            "quantum"
+        ],
+        "assetId": "264960f080dc659bca508113bad7584e",
+        "bitmapResolution": 2,
+        "dataFormat": "png",
+        "md5ext": "264960f080dc659bca508113bad7584e.png",
+        "rotationCenterX": 480,
+        "rotationCenterY": 360
+    },
+    {
         "name": "Arctic",
         "tags": [
             "outdoors",
