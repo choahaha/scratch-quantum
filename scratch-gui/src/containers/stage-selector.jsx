@@ -21,6 +21,8 @@ import StageSelectorComponent from '../components/stage-selector/stage-selector.
 
 import backdropLibraryContent from '../lib/libraries/backdrops.json';
 import {handleFileUpload, costumeUpload} from '../lib/file-uploader.js';
+import {addGeneratedImage} from '../lib/ai-image';
+import AiImageModal from '../components/ai-image-modal/ai-image-modal.jsx';
 
 const dragTypes = [
     DragConstants.COSTUME,
@@ -50,8 +52,12 @@ class StageSelector extends React.Component {
             'handleTouchEnd',
             'handleDrop',
             'setFileInput',
-            'setRef'
+            'setRef',
+            'handleOpenAiImage',
+            'handleCloseAiImage',
+            'handleAddAiImage'
         ]);
+        this.state = {aiImageOpen: false};
     }
     componentDidMount () {
         document.addEventListener('touchend', this.handleTouchEnd);
@@ -122,6 +128,19 @@ class StageSelector extends React.Component {
         e.stopPropagation(); // Prevent click from selecting the stage, that is handled manually in backdrop upload
         this.fileInput.click();
     }
+    handleOpenAiImage (e) {
+        e.stopPropagation(); // Prevent click from falling through to selecting stage.
+        this.setState({aiImageOpen: true});
+    }
+    handleCloseAiImage () {
+        this.setState({aiImageOpen: false});
+    }
+    handleAddAiImage (image, name) {
+        // Show the new backdrop in the costume tab, like an uploaded one
+        this.props.vm.setEditingTarget(this.props.id);
+        return addGeneratedImage(this.props.vm, image, name, null)
+            .then(() => this.props.onActivateTab(COSTUMES_TAB_INDEX));
+    }
     handleMouseEnter () {
         this.props.dispatchSetHoveredSprite(this.props.id);
     }
@@ -161,19 +180,29 @@ class StageSelector extends React.Component {
             'asset', 'dispatchSetHoveredSprite', 'id', 'intl',
             'onActivateTab', 'onSelect', 'onShowImporting', 'onCloseImporting']);
         return (
-            <DroppableThrottledStage
-                componentRef={this.setRef}
-                fileInputRef={this.setFileInput}
-                onBackdropFileUpload={this.handleBackdropUpload}
-                onBackdropFileUploadClick={this.handleFileUploadClick}
-                onClick={this.handleClick}
-                onDrop={this.handleDrop}
-                onEmptyBackdropClick={this.handleEmptyBackdrop}
-                onMouseEnter={this.handleMouseEnter}
-                onMouseLeave={this.handleMouseLeave}
-                onSurpriseBackdropClick={this.handleSurpriseBackdrop}
-                {...componentProps}
-            />
+            <React.Fragment>
+                <DroppableThrottledStage
+                    componentRef={this.setRef}
+                    fileInputRef={this.setFileInput}
+                    onBackdropFileUpload={this.handleBackdropUpload}
+                    onBackdropFileUploadClick={this.handleFileUploadClick}
+                    onClick={this.handleClick}
+                    onDrop={this.handleDrop}
+                    onEmptyBackdropClick={this.handleEmptyBackdrop}
+                    onMouseEnter={this.handleMouseEnter}
+                    onMouseLeave={this.handleMouseLeave}
+                    onAiBackdropClick={this.handleOpenAiImage}
+                    onSurpriseBackdropClick={this.handleSurpriseBackdrop}
+                    {...componentProps}
+                />
+                {this.state.aiImageOpen ? (
+                    <AiImageModal
+                        mode="backdrop"
+                        onAdd={this.handleAddAiImage}
+                        onRequestClose={this.handleCloseAiImage}
+                    />
+                ) : null}
+            </React.Fragment>
         );
     }
 }

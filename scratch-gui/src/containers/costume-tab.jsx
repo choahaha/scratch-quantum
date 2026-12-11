@@ -13,6 +13,8 @@ import DragConstants from '../lib/drag-constants';
 import {emptyCostume} from '../lib/empty-assets';
 import sharedMessages from '../lib/shared-messages';
 import downloadBlob from '../lib/download-blob';
+import {addGeneratedImage, costumeToPng} from '../lib/ai-image';
+import AiImageModal, {LABELS as AI_LABELS} from '../components/ai-image-modal/ai-image-modal.jsx';
 
 import {
     openCostumeLibrary,
@@ -33,6 +35,7 @@ import fileUploadIcon from '../components/action-menu/icon--file-upload.svg';
 import paintIcon from '../components/action-menu/icon--paint.svg';
 import surpriseIcon from '../components/action-menu/icon--surprise.svg';
 import searchIcon from '../components/action-menu/icon--search.svg';
+import aiIcon from '../components/action-menu/icon--ai.svg';
 
 import costumeLibraryContent from '../lib/libraries/costumes.json';
 import backdropLibraryContent from '../lib/libraries/backdrops.json';
@@ -87,6 +90,10 @@ class CostumeTab extends React.Component {
             'handleFileUploadClick',
             'handleCostumeUpload',
             'handleDrop',
+            'handleOpenAiImage',
+            'handleCloseAiImage',
+            'handleAddAiImage',
+            'getAiReferencePng',
             'setFileInput'
         ]);
         const {
@@ -96,9 +103,9 @@ class CostumeTab extends React.Component {
         } = props;
         const target = editingTarget && sprites[editingTarget] ? sprites[editingTarget] : stage;
         if (target && target.currentCostume) {
-            this.state = {selectedCostumeIndex: target.currentCostume};
+            this.state = {selectedCostumeIndex: target.currentCostume, aiImageOpen: false};
         } else {
-            this.state = {selectedCostumeIndex: 0};
+            this.state = {selectedCostumeIndex: 0, aiImageOpen: false};
         }
     }
     componentWillReceiveProps (nextProps) {
@@ -211,6 +218,24 @@ class CostumeTab extends React.Component {
     handleFileUploadClick () {
         this.fileInput.click();
     }
+    handleOpenAiImage () {
+        // Remember the sprite, in case the student switches sprites while the picture is drawn
+        const target = this.props.vm.editingTarget;
+        this.setState({
+            aiImageOpen: true,
+            aiTargetId: target.isStage ? null : target.id,
+            aiCostume: target.isStage ? null : target.sprite.costumes[this.state.selectedCostumeIndex]
+        });
+    }
+    handleCloseAiImage () {
+        this.setState({aiImageOpen: false, aiCostume: null});
+    }
+    getAiReferencePng () {
+        return costumeToPng(this.state.aiCostume);
+    }
+    handleAddAiImage (image, name) {
+        return addGeneratedImage(this.props.vm, image, name, this.state.aiTargetId);
+    }
     handleDrop (dropInfo) {
         if (dropInfo.dragType === DragConstants.COSTUME) {
             const sprite = this.props.vm.editingTarget.sprite;
@@ -263,6 +288,8 @@ class CostumeTab extends React.Component {
         const addSurpriseFunc = isStage ? this.handleSurpriseBackdrop : this.handleSurpriseCostume;
         const addLibraryFunc = isStage ? onNewLibraryBackdropClick : onNewLibraryCostumeClick;
         const addLibraryIcon = isStage ? addLibraryBackdropIcon : addLibraryCostumeIcon;
+        const aiLabels = AI_LABELS[intl.locale && intl.locale.startsWith('ko') ? 'ko' : 'en'];
+        const aiMode = isStage ? 'backdrop' : 'sprite';
 
         const costumeData = target.costumes ? target.costumes.map(costume => ({
             name: costume.name,
@@ -277,6 +304,11 @@ class CostumeTab extends React.Component {
                         title: intl.formatMessage(addLibraryMessage),
                         img: addLibraryIcon,
                         onClick: addLibraryFunc
+                    },
+                    {
+                        title: aiLabels.title[aiMode],
+                        img: aiIcon,
+                        onClick: this.handleOpenAiImage
                     },
                     {
                         title: intl.formatMessage(addFileMessage),
@@ -320,6 +352,15 @@ class CostumeTab extends React.Component {
                     /> :
                     null
                 }
+                {this.state.aiImageOpen ? (
+                    <AiImageModal
+                        getReferencePng={this.getAiReferencePng}
+                        mode={this.state.aiTargetId ? 'sprite' : 'backdrop'}
+                        referenceUrl={this.state.aiCostume ? this.state.aiCostume.asset.encodeDataURI() : null}
+                        onAdd={this.handleAddAiImage}
+                        onRequestClose={this.handleCloseAiImage}
+                    />
+                ) : null}
             </AssetPanel>
         );
     }

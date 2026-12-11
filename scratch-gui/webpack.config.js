@@ -56,7 +56,10 @@ const baseConfig = new ScratchWebpackConfigBuilder(
         'process.env.GTM_ID': process.env.GTM_ID ? `"${process.env.GTM_ID}"` : null,
         // Allowed parent origins for the embedded editor (mission platform)
         'process.env.MISSION_PLATFORM_ORIGINS':
-            `"${process.env.MISSION_PLATFORM_ORIGINS || 'http://localhost:5173'}"`
+            `"${process.env.MISSION_PLATFORM_ORIGINS || 'http://localhost:5173'}"`,
+        // Quantum backend, used by the GUI for AI image generation
+        'process.env.QUANTUM_API_URL':
+            `"${process.env.QUANTUM_API_URL || 'https://quantum-backend-production-3180.up.railway.app'}"`
     }))
     .addPlugin(new CopyWebpackPlugin({
         patterns: [

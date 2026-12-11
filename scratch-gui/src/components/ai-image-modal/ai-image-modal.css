@@ -1,0 +1,195 @@
+@import "../../css/colors.css";
+
+.modal-content {
+    width: 600px;
+    max-width: 95vw;
+}
+
+.body {
+    padding: 16px 20px 20px;
+    background: white;
+    color: $text-primary;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.intro {
+    margin: 0 0 12px;
+    font-size: 0.875rem;
+}
+
+.row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.reference {
+    flex: 0 0 96px;
+    margin: 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.reference img {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+/* Gray squares behind transparent pictures so their edges show */
+.checkerboard {
+    background-color: #fff;
+    background-image:
+        linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%),
+        linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+}
+
+.form {
+    flex: 1;
+    min-width: 0;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.875rem;
+}
+
+.input:focus {
+    outline: none;
+    border-color: $looks-secondary;
+    box-shadow: 0 0 0 3px rgba(133, 92, 214, 0.2);
+}
+
+.generate-button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+    background: $looks-secondary;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.generate-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.preset {
+    padding: 4px 10px;
+    border: 1px solid #d9d0f0;
+    border-radius: 14px;
+    background: #f6f2ff;
+    color: #5c4499;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.preset-active {
+    background: $looks-secondary;
+    border-color: $looks-secondary;
+    color: white;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 0.8rem;
+}
+
+.remaining {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 0.875rem;
+}
+
+.error {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #c62828;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid #e4dcf7;
+    border-top-color: $looks-secondary;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.results {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.result {
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.result:hover:not(:disabled) {
+    border-color: $looks-secondary;
+}
+
+.result img {
+    display: block;
+    border-radius: 7px;
+}
+
+.sprite img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.backdrop img {
+    width: 400px;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+}

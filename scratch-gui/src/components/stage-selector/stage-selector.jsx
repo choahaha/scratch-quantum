@@ -13,6 +13,8 @@ import fileUploadIcon from '../action-menu/icon--file-upload.svg';
 import paintIcon from '../action-menu/icon--paint.svg';
 import surpriseIcon from '../action-menu/icon--surprise.svg';
 import searchIcon from '../action-menu/icon--search.svg';
+import aiIcon from '../action-menu/icon--ai.svg';
+import {LABELS as AI_LABELS} from '../ai-image-modal/ai-image-modal.jsx';
 
 const messages = defineMessages({
     addBackdropFromLibrary: {
@@ -53,6 +55,7 @@ const StageSelector = props => {
         onClick,
         onMouseEnter,
         onMouseLeave,
+        onAiBackdropClick,
         onNewBackdropClick,
         onSurpriseBackdropClick,
         onEmptyBackdropClick,
@@ -99,6 +102,10 @@ const StageSelector = props => {
                 img={backdropIcon}
                 moreButtons={[
                     {
+                        title: AI_LABELS[intl.locale && intl.locale.startsWith('ko') ? 'ko' : 'en'].title.backdrop,
+                        img: aiIcon,
+                        onClick: onAiBackdropClick
+                    }, {
                         title: intl.formatMessage(messages.addBackdropFromFile),
                         img: fileUploadIcon,
                         onClick: onBackdropFileUploadClick,
@@ -135,6 +142,7 @@ StageSelector.propTypes = {
     dragOver: PropTypes.bool,
     fileInputRef: PropTypes.func,
     intl: intlShape.isRequired,
+    onAiBackdropClick: PropTypes.func,
     onBackdropFileUpload: PropTypes.func,
     onBackdropFileUploadClick: PropTypes.func,
     onClick: PropTypes.func,
