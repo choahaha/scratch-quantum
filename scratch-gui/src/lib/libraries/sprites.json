@@ -62,7 +62,7 @@
         "blocks": {}
     },
     {
-        "name": "Qubit1",
+        "name": "Qubit",
         "tags": [
             "fantasy",
             "quantum"
@@ -71,65 +71,65 @@
         "variables": {},
         "costumes": [
             {
-                "assetId": "d3e828697fd4339cf404d8ff755925a0",
-                "name": "Qubit1_1",
+                "assetId": "2dda10565e3d774fc01349264e4954a9",
+                "name": "wave",
                 "bitmapResolution": 2,
-                "md5ext": "d3e828697fd4339cf404d8ff755925a0.png",
+                "md5ext": "2dda10565e3d774fc01349264e4954a9.png",
                 "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 103
+                "rotationCenterX": 129,
+                "rotationCenterY": 120
             },
             {
-                "assetId": "fc88e38b3f1ee02d7b65f34b5176b154",
-                "name": "Qubit1_2",
+                "assetId": "6f6bf85564c4b0592e4b20b04964c89f",
+                "name": "think",
                 "bitmapResolution": 2,
-                "md5ext": "fc88e38b3f1ee02d7b65f34b5176b154.png",
+                "md5ext": "6f6bf85564c4b0592e4b20b04964c89f.png",
                 "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 105
+                "rotationCenterX": 118,
+                "rotationCenterY": 120
             },
             {
-                "assetId": "1379658c9b4bd4de381ed893ae75816f",
-                "name": "Qubit1_3",
+                "assetId": "402f6889a5a655e95b1b9800e629279b",
+                "name": "cheer",
                 "bitmapResolution": 2,
-                "md5ext": "1379658c9b4bd4de381ed893ae75816f.png",
+                "md5ext": "402f6889a5a655e95b1b9800e629279b.png",
                 "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 103
+                "rotationCenterX": 123,
+                "rotationCenterY": 120
             },
             {
-                "assetId": "e532dcf3ed7d0e54821f0c47e1186312",
-                "name": "Qubit1_4",
+                "assetId": "608411c0b74f24454dc5051d580e5fda",
+                "name": "point",
                 "bitmapResolution": 2,
-                "md5ext": "e532dcf3ed7d0e54821f0c47e1186312.png",
+                "md5ext": "608411c0b74f24454dc5051d580e5fda.png",
                 "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 95
+                "rotationCenterX": 158,
+                "rotationCenterY": 120
             },
             {
-                "assetId": "39fc6371830f1827eef4467f757f66ae",
-                "name": "Qubit1_5",
+                "assetId": "18e931f1c5367a8a31147c301f555836",
+                "name": "read",
                 "bitmapResolution": 2,
-                "md5ext": "39fc6371830f1827eef4467f757f66ae.png",
+                "md5ext": "18e931f1c5367a8a31147c301f555836.png",
                 "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 105
+                "rotationCenterX": 108,
+                "rotationCenterY": 120
             },
             {
-                "assetId": "6ee0c10bc04751aeecddf36651e05118",
-                "name": "Qubit1_6",
+                "assetId": "c9b4ed98cdd6922effedb4f77578e148",
+                "name": "sit",
                 "bitmapResolution": 2,
-                "md5ext": "6ee0c10bc04751aeecddf36651e05118.png",
+                "md5ext": "c9b4ed98cdd6922effedb4f77578e148.png",
                 "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 110
+                "rotationCenterX": 127,
+                "rotationCenterY": 120
             }
         ],
         "sounds": [],
         "blocks": {}
     },
     {
-        "name": "Qubit2",
+        "name": "Qubit 0",
         "tags": [
             "fantasy",
             "quantum"
@@ -138,65 +138,20 @@
         "variables": {},
         "costumes": [
             {
-                "assetId": "1762054f702db15ff8477f3d179c3931",
-                "name": "Qubit2_1",
+                "assetId": "b464d3e46e645287c1f565c31f2aa9f0",
+                "name": "q0",
                 "bitmapResolution": 2,
-                "md5ext": "1762054f702db15ff8477f3d179c3931.png",
+                "md5ext": "b464d3e46e645287c1f565c31f2aa9f0.png",
                 "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 107
-            },
-            {
-                "assetId": "602b016b308ec4bae06e07676645633d",
-                "name": "Qubit2_2",
-                "bitmapResolution": 2,
-                "md5ext": "602b016b308ec4bae06e07676645633d.png",
-                "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 110
-            },
-            {
-                "assetId": "061a2aa74e53905729db72d3a44b2117",
-                "name": "Qubit2_3",
-                "bitmapResolution": 2,
-                "md5ext": "061a2aa74e53905729db72d3a44b2117.png",
-                "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 109
-            },
-            {
-                "assetId": "016f2f598d057cd207ae1ad35d8d18c3",
-                "name": "Qubit2_4",
-                "bitmapResolution": 2,
-                "md5ext": "016f2f598d057cd207ae1ad35d8d18c3.png",
-                "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 93
-            },
-            {
-                "assetId": "95604f6cdc3ef77ec04602bacd674520",
-                "name": "Qubit2_5",
-                "bitmapResolution": 2,
-                "md5ext": "95604f6cdc3ef77ec04602bacd674520.png",
-                "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 103
-            },
-            {
-                "assetId": "0b47ed82ec8886e0e7e979b4b9222ef8",
-                "name": "Qubit2_6",
-                "bitmapResolution": 2,
-                "md5ext": "0b47ed82ec8886e0e7e979b4b9222ef8.png",
-                "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 101
+                "rotationCenterX": 102,
+                "rotationCenterY": 120
             }
         ],
         "sounds": [],
         "blocks": {}
     },
     {
-        "name": "State",
+        "name": "Qubit 1",
         "tags": [
             "fantasy",
             "quantum"
@@ -205,22 +160,13 @@
         "variables": {},
         "costumes": [
             {
-                "assetId": "acd0d83688d1ded7f476d818e017fec7",
-                "name": "ground",
+                "assetId": "d18ed647a321b6bf15175b9a3abac574",
+                "name": "q1",
                 "bitmapResolution": 2,
-                "md5ext": "acd0d83688d1ded7f476d818e017fec7.png",
+                "md5ext": "d18ed647a321b6bf15175b9a3abac574.png",
                 "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 97
-            },
-            {
-                "assetId": "906eddf479c3d9b7aef6bde8e3d8c90a",
-                "name": "excited",
-                "bitmapResolution": 2,
-                "md5ext": "906eddf479c3d9b7aef6bde8e3d8c90a.png",
-                "dataFormat": "png",
-                "rotationCenterX": 120,
-                "rotationCenterY": 106
+                "rotationCenterX": 112,
+                "rotationCenterY": 120
             }
         ],
         "sounds": [],

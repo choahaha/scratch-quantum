@@ -4,6 +4,18 @@
  * like every other Scratch asset, so projects that use them save and load normally.
  */
 const LOCAL_ASSETS = [
+    // Qubit sprite (wave, think, cheer, point, read, sit)
+    '2dda10565e3d774fc01349264e4954a9.png',
+    '6f6bf85564c4b0592e4b20b04964c89f.png',
+    '402f6889a5a655e95b1b9800e629279b.png',
+    '608411c0b74f24454dc5051d580e5fda.png',
+    '18e931f1c5367a8a31147c301f555836.png',
+    'c9b4ed98cdd6922effedb4f77578e148.png',
+    // Qubit 0 and Qubit 1 sprites (q0, q1)
+    'b464d3e46e645287c1f565c31f2aa9f0.png',
+    'd18ed647a321b6bf15175b9a3abac574.png',
+    // The sprites below were replaced in the library by the ones above (2026-12-12).
+    // Their files stay so projects that already use them keep loading.
     // Qubit1 sprite (Qubit1_1 ... Qubit1_6)
     'd3e828697fd4339cf404d8ff755925a0.png',
     'fc88e38b3f1ee02d7b65f34b5176b154.png',
