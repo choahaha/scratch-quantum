@@ -4,12 +4,12 @@ import projectData from './project-data';
 import popWav from '!arraybuffer-loader!./83a9787d4cb6f3b7632b4ddfebf74367.wav?';
 import meowWav from '!arraybuffer-loader!./83c36d806dc92327b9e7049a565c6bff.wav?';
 import backdrop from '!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg?';
-import qubit0 from '!arraybuffer-loader!../../../static/quantum-assets/2dda10565e3d774fc01349264e4954a9.png?';
-import qubit1 from '!arraybuffer-loader!../../../static/quantum-assets/6f6bf85564c4b0592e4b20b04964c89f.png?';
-import qubit2 from '!arraybuffer-loader!../../../static/quantum-assets/402f6889a5a655e95b1b9800e629279b.png?';
-import qubit3 from '!arraybuffer-loader!../../../static/quantum-assets/608411c0b74f24454dc5051d580e5fda.png?';
-import qubit4 from '!arraybuffer-loader!../../../static/quantum-assets/18e931f1c5367a8a31147c301f555836.png?';
-import qubit5 from '!arraybuffer-loader!../../../static/quantum-assets/c9b4ed98cdd6922effedb4f77578e148.png?';
+import qubit0 from '!raw-loader!../../../static/quantum-assets/08c5e5b789abdcfb92fcfa81bec40eae.svg?';
+import qubit1 from '!raw-loader!../../../static/quantum-assets/d72d70325e375edec56319fd6d779628.svg?';
+import qubit2 from '!raw-loader!../../../static/quantum-assets/a667db1a3d5e3a7ecfd1f26918420581.svg?';
+import qubit3 from '!raw-loader!../../../static/quantum-assets/85e8be4a677f367cf612d9588dd3d0b1.svg?';
+import qubit4 from '!raw-loader!../../../static/quantum-assets/92bfa1cbbf56c56ff63dd061e1970158.svg?';
+import qubit5 from '!raw-loader!../../../static/quantum-assets/5c6b867564a3470820a629294af4e267.svg?';
 /* eslint-enable import/no-unresolved */
 
 const defaultProject = translator => {
@@ -43,35 +43,35 @@ const defaultProject = translator => {
         dataFormat: 'SVG',
         data: encoder.encode(backdrop)
     }, {
-        id: '2dda10565e3d774fc01349264e4954a9',
-        assetType: 'ImageBitmap',
-        dataFormat: 'PNG',
-        data: new Uint8Array(qubit0)
+        id: '08c5e5b789abdcfb92fcfa81bec40eae',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(qubit0)
     }, {
-        id: '6f6bf85564c4b0592e4b20b04964c89f',
-        assetType: 'ImageBitmap',
-        dataFormat: 'PNG',
-        data: new Uint8Array(qubit1)
+        id: 'd72d70325e375edec56319fd6d779628',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(qubit1)
     }, {
-        id: '402f6889a5a655e95b1b9800e629279b',
-        assetType: 'ImageBitmap',
-        dataFormat: 'PNG',
-        data: new Uint8Array(qubit2)
+        id: 'a667db1a3d5e3a7ecfd1f26918420581',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(qubit2)
     }, {
-        id: '608411c0b74f24454dc5051d580e5fda',
-        assetType: 'ImageBitmap',
-        dataFormat: 'PNG',
-        data: new Uint8Array(qubit3)
+        id: '85e8be4a677f367cf612d9588dd3d0b1',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(qubit3)
     }, {
-        id: '18e931f1c5367a8a31147c301f555836',
-        assetType: 'ImageBitmap',
-        dataFormat: 'PNG',
-        data: new Uint8Array(qubit4)
+        id: '92bfa1cbbf56c56ff63dd061e1970158',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(qubit4)
     }, {
-        id: 'c9b4ed98cdd6922effedb4f77578e148',
-        assetType: 'ImageBitmap',
-        dataFormat: 'PNG',
-        data: new Uint8Array(qubit5)
+        id: '5c6b867564a3470820a629294af4e267',
+        assetType: 'ImageVector',
+        dataFormat: 'SVG',
+        data: encoder.encode(qubit5)
     }];
 };
 

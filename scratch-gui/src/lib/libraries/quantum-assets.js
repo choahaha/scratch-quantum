@@ -4,6 +4,17 @@
  * like every other Scratch asset, so projects that use them save and load normally.
  */
 const LOCAL_ASSETS = [
+    // Qubit, Qubit 0 and Qubit 1 as vector costumes (traced from the PNGs below), so the
+    // paint bucket recolours whole shapes: wave, think, cheer, point, read, sit, q0, q1
+    '08c5e5b789abdcfb92fcfa81bec40eae.svg',
+    'd72d70325e375edec56319fd6d779628.svg',
+    'a667db1a3d5e3a7ecfd1f26918420581.svg',
+    '85e8be4a677f367cf612d9588dd3d0b1.svg',
+    '92bfa1cbbf56c56ff63dd061e1970158.svg',
+    '5c6b867564a3470820a629294af4e267.svg',
+    '38686ee32092d65f1a2614ee0d0f29ea.svg',
+    '87b82582a1237c01b99dbdbb9c98746b.svg',
+    // Earlier bitmap versions of the same costumes, kept for projects that use them
     // Qubit sprite (wave, think, cheer, point, read, sit)
     '2dda10565e3d774fc01349264e4954a9.png',
     '6f6bf85564c4b0592e4b20b04964c89f.png',

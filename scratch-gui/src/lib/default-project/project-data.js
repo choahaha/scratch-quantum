@@ -83,58 +83,52 @@ const projectData = translateFunction => {
                 currentCostume: 0,
                 costumes: [
                     {
-                        assetId: '2dda10565e3d774fc01349264e4954a9',
+                        assetId: '08c5e5b789abdcfb92fcfa81bec40eae',
                         name: 'wave',
-                        bitmapResolution: 2,
-                        md5ext: '2dda10565e3d774fc01349264e4954a9.png',
-                        dataFormat: 'png',
-                        rotationCenterX: 129,
-                        rotationCenterY: 120
+                        md5ext: '08c5e5b789abdcfb92fcfa81bec40eae.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 64.38,
+                        rotationCenterY: 60.0
                     },
                     {
-                        assetId: '6f6bf85564c4b0592e4b20b04964c89f',
+                        assetId: 'd72d70325e375edec56319fd6d779628',
                         name: 'think',
-                        bitmapResolution: 2,
-                        md5ext: '6f6bf85564c4b0592e4b20b04964c89f.png',
-                        dataFormat: 'png',
-                        rotationCenterX: 118,
-                        rotationCenterY: 120
+                        md5ext: 'd72d70325e375edec56319fd6d779628.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 59.01,
+                        rotationCenterY: 60.0
                     },
                     {
-                        assetId: '402f6889a5a655e95b1b9800e629279b',
+                        assetId: 'a667db1a3d5e3a7ecfd1f26918420581',
                         name: 'cheer',
-                        bitmapResolution: 2,
-                        md5ext: '402f6889a5a655e95b1b9800e629279b.png',
-                        dataFormat: 'png',
-                        rotationCenterX: 123,
-                        rotationCenterY: 120
+                        md5ext: 'a667db1a3d5e3a7ecfd1f26918420581.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 61.58,
+                        rotationCenterY: 60.0
                     },
                     {
-                        assetId: '608411c0b74f24454dc5051d580e5fda',
+                        assetId: '85e8be4a677f367cf612d9588dd3d0b1',
                         name: 'point',
-                        bitmapResolution: 2,
-                        md5ext: '608411c0b74f24454dc5051d580e5fda.png',
-                        dataFormat: 'png',
-                        rotationCenterX: 158,
-                        rotationCenterY: 120
+                        md5ext: '85e8be4a677f367cf612d9588dd3d0b1.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 79.19,
+                        rotationCenterY: 60.0
                     },
                     {
-                        assetId: '18e931f1c5367a8a31147c301f555836',
+                        assetId: '92bfa1cbbf56c56ff63dd061e1970158',
                         name: 'read',
-                        bitmapResolution: 2,
-                        md5ext: '18e931f1c5367a8a31147c301f555836.png',
-                        dataFormat: 'png',
-                        rotationCenterX: 108,
-                        rotationCenterY: 120
+                        md5ext: '92bfa1cbbf56c56ff63dd061e1970158.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 54.22,
+                        rotationCenterY: 60.0
                     },
                     {
-                        assetId: 'c9b4ed98cdd6922effedb4f77578e148',
+                        assetId: '5c6b867564a3470820a629294af4e267',
                         name: 'sit',
-                        bitmapResolution: 2,
-                        md5ext: 'c9b4ed98cdd6922effedb4f77578e148.png',
-                        dataFormat: 'png',
-                        rotationCenterX: 127,
-                        rotationCenterY: 120
+                        md5ext: '5c6b867564a3470820a629294af4e267.svg',
+                        dataFormat: 'svg',
+                        rotationCenterX: 63.58,
+                        rotationCenterY: 60.0
                     }
                 ],
                 sounds: [

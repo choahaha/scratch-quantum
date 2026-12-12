@@ -22,7 +22,7 @@ class Storage extends ScratchStorage {
         // Registered before the official stores so these never hit the CDN first;
         // returning false skips this store for every other asset.
         this.addWebStore(
-            [this.AssetType.ImageBitmap],
+            [this.AssetType.ImageVector, this.AssetType.ImageBitmap],
             asset => getLocalAssetURL(`${asset.assetId}.${asset.dataFormat}`) || false
         );
     }
