@@ -75,7 +75,7 @@ const projectData = translateFunction => {
             },
             {
                 isStage: false,
-                name: 'Zappy',
+                name: 'Qubit',
                 variables: {},
                 lists: {},
                 broadcasts: {},
@@ -83,21 +83,57 @@ const projectData = translateFunction => {
                 currentCostume: 0,
                 costumes: [
                     {
-                        assetId: '5868e4cdf2d96fd268aae4a733745a9a',
-                        name: 'ground',
+                        assetId: '2dda10565e3d774fc01349264e4954a9',
+                        name: 'wave',
                         bitmapResolution: 2,
-                        md5ext: '5868e4cdf2d96fd268aae4a733745a9a.png',
+                        md5ext: '2dda10565e3d774fc01349264e4954a9.png',
                         dataFormat: 'png',
-                        rotationCenterX: 105,
+                        rotationCenterX: 129,
                         rotationCenterY: 120
                     },
                     {
-                        assetId: 'ab1ac9bf37edfd867f7d0c9cc522064a',
-                        name: 'excited',
+                        assetId: '6f6bf85564c4b0592e4b20b04964c89f',
+                        name: 'think',
                         bitmapResolution: 2,
-                        md5ext: 'ab1ac9bf37edfd867f7d0c9cc522064a.png',
+                        md5ext: '6f6bf85564c4b0592e4b20b04964c89f.png',
                         dataFormat: 'png',
-                        rotationCenterX: 107,
+                        rotationCenterX: 118,
+                        rotationCenterY: 120
+                    },
+                    {
+                        assetId: '402f6889a5a655e95b1b9800e629279b',
+                        name: 'cheer',
+                        bitmapResolution: 2,
+                        md5ext: '402f6889a5a655e95b1b9800e629279b.png',
+                        dataFormat: 'png',
+                        rotationCenterX: 123,
+                        rotationCenterY: 120
+                    },
+                    {
+                        assetId: '608411c0b74f24454dc5051d580e5fda',
+                        name: 'point',
+                        bitmapResolution: 2,
+                        md5ext: '608411c0b74f24454dc5051d580e5fda.png',
+                        dataFormat: 'png',
+                        rotationCenterX: 158,
+                        rotationCenterY: 120
+                    },
+                    {
+                        assetId: '18e931f1c5367a8a31147c301f555836',
+                        name: 'read',
+                        bitmapResolution: 2,
+                        md5ext: '18e931f1c5367a8a31147c301f555836.png',
+                        dataFormat: 'png',
+                        rotationCenterX: 108,
+                        rotationCenterY: 120
+                    },
+                    {
+                        assetId: 'c9b4ed98cdd6922effedb4f77578e148',
+                        name: 'sit',
+                        bitmapResolution: 2,
+                        md5ext: 'c9b4ed98cdd6922effedb4f77578e148.png',
+                        dataFormat: 'png',
+                        rotationCenterX: 127,
                         rotationCenterY: 120
                     }
                 ],

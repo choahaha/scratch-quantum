@@ -4,8 +4,12 @@ import projectData from './project-data';
 import popWav from '!arraybuffer-loader!./83a9787d4cb6f3b7632b4ddfebf74367.wav?';
 import meowWav from '!arraybuffer-loader!./83c36d806dc92327b9e7049a565c6bff.wav?';
 import backdrop from '!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg?';
-import zappy0 from '!arraybuffer-loader!../../../static/quantum-assets/5868e4cdf2d96fd268aae4a733745a9a.png?';
-import zappy1 from '!arraybuffer-loader!../../../static/quantum-assets/ab1ac9bf37edfd867f7d0c9cc522064a.png?';
+import qubit0 from '!arraybuffer-loader!../../../static/quantum-assets/2dda10565e3d774fc01349264e4954a9.png?';
+import qubit1 from '!arraybuffer-loader!../../../static/quantum-assets/6f6bf85564c4b0592e4b20b04964c89f.png?';
+import qubit2 from '!arraybuffer-loader!../../../static/quantum-assets/402f6889a5a655e95b1b9800e629279b.png?';
+import qubit3 from '!arraybuffer-loader!../../../static/quantum-assets/608411c0b74f24454dc5051d580e5fda.png?';
+import qubit4 from '!arraybuffer-loader!../../../static/quantum-assets/18e931f1c5367a8a31147c301f555836.png?';
+import qubit5 from '!arraybuffer-loader!../../../static/quantum-assets/c9b4ed98cdd6922effedb4f77578e148.png?';
 /* eslint-enable import/no-unresolved */
 
 const defaultProject = translator => {
@@ -39,15 +43,35 @@ const defaultProject = translator => {
         dataFormat: 'SVG',
         data: encoder.encode(backdrop)
     }, {
-        id: '5868e4cdf2d96fd268aae4a733745a9a',
+        id: '2dda10565e3d774fc01349264e4954a9',
         assetType: 'ImageBitmap',
         dataFormat: 'PNG',
-        data: new Uint8Array(zappy0)
+        data: new Uint8Array(qubit0)
     }, {
-        id: 'ab1ac9bf37edfd867f7d0c9cc522064a',
+        id: '6f6bf85564c4b0592e4b20b04964c89f',
         assetType: 'ImageBitmap',
         dataFormat: 'PNG',
-        data: new Uint8Array(zappy1)
+        data: new Uint8Array(qubit1)
+    }, {
+        id: '402f6889a5a655e95b1b9800e629279b',
+        assetType: 'ImageBitmap',
+        dataFormat: 'PNG',
+        data: new Uint8Array(qubit2)
+    }, {
+        id: '608411c0b74f24454dc5051d580e5fda',
+        assetType: 'ImageBitmap',
+        dataFormat: 'PNG',
+        data: new Uint8Array(qubit3)
+    }, {
+        id: '18e931f1c5367a8a31147c301f555836',
+        assetType: 'ImageBitmap',
+        dataFormat: 'PNG',
+        data: new Uint8Array(qubit4)
+    }, {
+        id: 'c9b4ed98cdd6922effedb4f77578e148',
+        assetType: 'ImageBitmap',
+        dataFormat: 'PNG',
+        data: new Uint8Array(qubit5)
     }];
 };
 
