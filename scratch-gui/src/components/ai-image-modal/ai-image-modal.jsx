@@ -29,7 +29,8 @@ const LABELS = {
         generate: 'Draw',
         again: 'Draw again',
         drawing: 'Drawing... this takes about 10 to 30 seconds.',
-        pick: 'Click a picture to add it.',
+        pick: 'Pick the pictures you like (one or more), then add them.',
+        add: n => (n > 1 ? `Add ${n} pictures` : 'Add'),
         remaining: n => `${n} left today`,
         errors: {
             daily_limit: 'You have used all of today\'s drawings. Try again tomorrow.',
@@ -58,7 +59,8 @@ const LABELS = {
         generate: '그리기',
         again: '다시 그리기',
         drawing: '그리는 중이에요... 10~30초 정도 걸려요.',
-        pick: '마음에 드는 그림을 누르면 추가돼요.',
+        pick: '마음에 드는 그림을 골라 추가하세요. 여러 개 골라도 돼요.',
+        add: n => (n > 1 ? `${n}개 추가하기` : '추가하기'),
         remaining: n => `오늘 ${n}번 남음`,
         errors: {
             daily_limit: '오늘 그릴 수 있는 횟수를 다 썼어요. 내일 다시 해 보세요.',
@@ -82,6 +84,7 @@ class AiImageModal extends React.Component {
             'handleKeepCenterChange',
             'handlePreset',
             'handlePick',
+            'handleAdd',
             'handleKeyDown'
         ]);
         this.state = {
@@ -90,6 +93,8 @@ class AiImageModal extends React.Component {
             loading: false,
             adding: false,
             images: [],
+            // Indexes of the pictures the student picked
+            selected: [],
             error: null,
             remaining: null
         };
@@ -122,7 +127,7 @@ class AiImageModal extends React.Component {
     async handleGenerate () {
         const prompt = this.state.prompt.trim();
         if (!prompt || this.state.loading) return;
-        this.setState({loading: true, error: null, images: []});
+        this.setState({loading: true, error: null, images: [], selected: []});
         try {
             const referencePng = this.props.mode === 'sprite' ? await this.props.getReferencePng() : null;
             const result = await generateImages({
@@ -136,6 +141,8 @@ class AiImageModal extends React.Component {
             this.setState({
                 loading: false,
                 images,
+                // A single picture is picked already, so it is one click to add
+                selected: images.length === 1 ? [0] : [],
                 remaining: result.remaining,
                 error: images.length ? null : 'generation_failed'
             });
@@ -145,17 +152,31 @@ class AiImageModal extends React.Component {
         }
     }
     handlePick (e) {
-        if (this.state.adding) return;
-        const image = this.state.images[Number(e.currentTarget.dataset.index)];
+        const index = Number(e.currentTarget.dataset.index);
+        this.setState(({selected}) => ({
+            selected: selected.includes(index) ?
+                selected.filter(i => i !== index) :
+                selected.concat(index).sort((a, b) => a - b)
+        }));
+    }
+    async handleAdd () {
+        const {adding, images, selected} = this.state;
+        if (adding || !selected.length) return;
         const name = this.state.prompt.trim().slice(0, MAX_NAME_LENGTH);
         this.setState({adding: true});
-        Promise.resolve(this.props.onAdd(image, name))
-            .then(() => this.props.onRequestClose())
-            .catch(() => this.mounted && this.setState({adding: false, error: 'generation_failed'}));
+        try {
+            // One at a time, so the costumes keep the order shown; the editor numbers repeated names
+            for (const index of selected) {
+                await this.props.onAdd(images[index], name);
+            }
+            this.props.onRequestClose();
+        } catch (e) {
+            if (this.mounted) this.setState({adding: false, error: 'generation_failed'});
+        }
     }
     render () {
         const {mode, referenceUrl, onRequestClose} = this.props;
-        const {prompt, keepCenterEmpty, loading, adding, images, error, remaining} = this.state;
+        const {prompt, keepCenterEmpty, loading, adding, images, selected, error, remaining} = this.state;
         const labels = this.labels();
 
         return (
@@ -247,7 +268,10 @@ class AiImageModal extends React.Component {
                             <div className={styles.results}>
                                 {images.map((image, i) => (
                                     <button
-                                        className={classNames(styles.result, styles[mode])}
+                                        aria-pressed={selected.includes(i)}
+                                        className={classNames(styles.result, styles[mode], {
+                                            [styles.selected]: selected.includes(i)
+                                        })}
                                         data-index={i}
                                         disabled={adding}
                                         key={i}
@@ -257,8 +281,18 @@ class AiImageModal extends React.Component {
                                             className={mode === 'sprite' ? styles.checkerboard : null}
                                             src={image.previewUrl}
                                         />
+                                        {selected.includes(i) ? <span className={styles.check}>{'✓'}</span> : null}
                                     </button>
                                 ))}
+                            </div>
+                            <div className={styles.addRow}>
+                                <button
+                                    className={styles.generateButton}
+                                    disabled={adding || !selected.length}
+                                    onClick={this.handleAdd}
+                                >
+                                    {labels.add(selected.length)}
+                                </button>
                             </div>
                         </React.Fragment>
                     ) : null}
