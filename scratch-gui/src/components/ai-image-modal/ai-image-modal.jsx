@@ -5,7 +5,7 @@ import React from 'react';
 import {injectIntl} from 'react-intl';
 
 import Modal from '../../containers/modal.jsx';
-import {fetchQuota, generateImages} from '../../lib/ai-image';
+import {fetchQuota, generateImages, prepareImages} from '../../lib/ai-image';
 import styles from './ai-image-modal.css';
 
 const MAX_PROMPT_LENGTH = 200;
@@ -132,7 +132,13 @@ class AiImageModal extends React.Component {
                 keepCenterEmpty: this.state.keepCenterEmpty
             });
             if (!this.mounted) return;
-            this.setState({loading: false, images: result.images, remaining: result.remaining});
+            const images = prepareImages(result.images);
+            this.setState({
+                loading: false,
+                images,
+                remaining: result.remaining,
+                error: images.length ? null : 'generation_failed'
+            });
         } catch (e) {
             if (!this.mounted) return;
             this.setState({loading: false, error: e.code || 'generation_failed'});
@@ -249,7 +255,7 @@ class AiImageModal extends React.Component {
                                     >
                                         <img
                                             className={mode === 'sprite' ? styles.checkerboard : null}
-                                            src={`data:image/png;base64,${image.image_base64}`}
+                                            src={image.previewUrl}
                                         />
                                     </button>
                                 ))}
