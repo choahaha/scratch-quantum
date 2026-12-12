@@ -95,6 +95,7 @@
             "quantum"
         ],
         "isStage": false,
+        "size": 90,
         "variables": {},
         "costumes": [
             {
