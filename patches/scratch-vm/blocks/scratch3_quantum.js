@@ -62,6 +62,9 @@ const failCircuit = text => {
 };
 
 // 게이트·측정 블록 공통: 오류 상태면 무시하고, 아니면 회로에 추가하고 준비 단계를 닫는다.
+// Most qubit slots on a single-qubit gate block (the "+" button stops here)
+const MAX_QUBIT_SLOTS = 5;
+
 const addOperation = block => {
     if (globalCircuit.error) return;
     globalCircuit.blocks.push(block);
@@ -176,36 +179,38 @@ class Scratch3QuantumBlocks {
     }
 
     gateH (args) {
-        const qubit = Cast.toNumber(args.QUBIT);
-        addOperation({
-            opcode: 'quantum_gateH',
-            args: { QUBIT: qubit }
-        });
-        log.log(`Quantum: Added H gate on qubit ${qubit}`);
+        this.addSingleQubitGate('quantum_gateH', args);
     }
 
     gateX (args) {
-        const qubit = Cast.toNumber(args.QUBIT);
-        addOperation({
-            opcode: 'quantum_gateX',
-            args: { QUBIT: qubit }
-        });
+        this.addSingleQubitGate('quantum_gateX', args);
     }
 
     gateY (args) {
-        const qubit = Cast.toNumber(args.QUBIT);
-        addOperation({
-            opcode: 'quantum_gateY',
-            args: { QUBIT: qubit }
-        });
+        this.addSingleQubitGate('quantum_gateY', args);
     }
 
     gateZ (args) {
-        const qubit = Cast.toNumber(args.QUBIT);
-        addOperation({
-            opcode: 'quantum_gateZ',
-            args: { QUBIT: qubit }
-        });
+        this.addSingleQubitGate('quantum_gateZ', args);
+    }
+
+    /**
+     * Add a single-qubit gate for every qubit slot of the block, left to right,
+     * exactly as if it were that many one-slot blocks. A qubit listed twice gets
+     * the gate twice. The block's mutation says how many slots are in use
+     * (blocks saved before slots existed have none and use one); inputs beyond
+     * that count are leftovers from removed slots and are ignored.
+     * @param {string} opcode - gate opcode
+     * @param {object} args - block arguments: QUBIT, QUBIT2, QUBIT3, ... and mutation
+     */
+    addSingleQubitGate (opcode, args) {
+        const slots = Math.max(1, Math.min(MAX_QUBIT_SLOTS,
+            parseInt(args.mutation && args.mutation.qubits, 10) || 1));
+        for (let n = 1; n <= slots; n++) {
+            const qubit = Cast.toNumber(args[n === 1 ? 'QUBIT' : `QUBIT${n}`]);
+            addOperation({opcode, args: {QUBIT: qubit}});
+            log.log(`Quantum: Added ${opcode} on qubit ${qubit}`);
+        }
     }
 
     gateCX (args) {
